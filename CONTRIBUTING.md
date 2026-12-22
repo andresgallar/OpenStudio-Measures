@@ -1,9 +1,6 @@
 # Contributing
 
-Report bugs through the [repository issue tracker](https://github.com/andresgallar/NECB-OpenStudio-Measures/issues). Include the
-release version, OpenStudio Application/SDK version, operating system, NECB
-edition, weather, mapping choice and both Keep/Replace choices. Include the first
-generation error and a small public/synthetic reproduction where possible.
+Report bugs through the [repository issue tracker](https://github.com/andresgallar/OpenStudio-Measures/issues). Include the measure name, version, OpenStudio Application/SDK version, operating system and a small reproducible example. For NECB, include the edition, weather, mapping and Keep/Replace choices where applicable. For TM59, include the edition, comfort category, room settings and the affected criterion.
 Redact confidential models, paths and credentials before sharing diagnostics.
 
 Keep `resources/openstudio-standards` and `resources/gems` pinned and unmodified.

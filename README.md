@@ -1,30 +1,44 @@
-# NECB measures
+# OpenStudio Measures
 
-**NECB measures 1.0.0-rc.2**, prepared for public evaluation on OpenStudio
-Application 1.11.1 / SDK 3.11.0. See [RELEASE.md](RELEASE.md) for source/install
-assets and reproducible validation, and [CONTRIBUTING.md](CONTRIBUTING.md) for
-reporting problems. This is an independent adaptation, not an official NRC/NREL
-release or a verified complete implementation of NECB Part 8.
+Open-source measures for building performance simulation with OpenStudio and EnergyPlus.
+Choose a **model measure** to create or modify a building before simulation, or a **reporting measure** to analyze the results.
 
-## Download and install
+| Measure | What it does | Type |
+| --- | --- | --- |
+| [Create NECB Prototype Building](measures/create_necb_archetype/README.md) | Generate a Canadian building prototype using the selected building type, climate and NECB edition. | Model |
+| [Create NECB Reference From OSM](measures/create_necb_reference/README.md) | Apply NECB rules to existing geometry to create a reference model for review. | Model |
+| [CIBSE TM59 Overheating Metrics](measures/tm_59/README.md) | Calculate overheating metrics for selected rooms and export an HTML report and timestep CSV. | Reporting |
 
-Download the complete measure ZIPs from the
-[1.0.0-rc.2 release](https://github.com/andresgallar/NECB-OpenStudio-Measures/releases/tag/v1.0.0-rc.2):
+## Installation
 
-- [Create NECB Prototype Building](https://github.com/andresgallar/NECB-OpenStudio-Measures/releases/download/v1.0.0-rc.2/create_necb_archetype_openstudio_3.11.zip)
-- [Create NECB Reference From OSM](https://github.com/andresgallar/NECB-OpenStudio-Measures/releases/download/v1.0.0-rc.2/create_necb_reference_openstudio_3.11.zip)
+These measures have been tested on Windows with OpenStudio SDK 3.11.0 and EnergyPlus 25.2.
 
-Extract each complete measure folder into My Measures, typically
-`%USERPROFILE%\OpenStudio\Measures` on Windows, then restart OpenStudio. Preserve
-all bundled `resources` files; `measure.rb` alone is insufficient. SHA-256 files
-accompany the ZIPs. No custom OpenStudio Server or private project files are needed.
+1. For **NECB**, download the [prototype ZIP](https://github.com/andresgallar/OpenStudio-Measures/releases/download/v1.0.0-rc.2/create_necb_archetype_openstudio_3.11.zip) or [reference ZIP](https://github.com/andresgallar/OpenStudio-Measures/releases/download/v1.0.0-rc.2/create_necb_reference_openstudio_3.11.zip) and extract it. For **TM59**, use **Code → Download ZIP** on the repository homepage or clone the repository, then locate [measures/tm_59](measures/tm_59/).
+2. Copy the entire measure folder into **My Measures** (typically `%USERPROFILE%\OpenStudio\Measures` on Windows). Keep `measure.rb`, `measure.xml` and the complete `resources` folder together.
+3. Restart the OpenStudio Application and add the measure to the appropriate section of your workflow.
+
+## CIBSE TM59 Overheating Metrics
+
+Add this reporting measure **before running an annual simulation** so it can request the required EnergyPlus outputs. Select the edition, comfort category and thermal zones by room use and ventilation strategy.
+
+- **TM59:2017** (default) covers criteria A and B for predominantly naturally ventilated dwellings.
+- **TM59:2026** covers criteria A through D at their base temperature thresholds.
+
+Review the per-zone results in `report.html` and the annual data in `report_tm59_timesteps.csv`. The measure reports one simulation at a time. The modeller remains responsible for weather selection, model inputs, assessment stages and compliance documentation.
+
+[Setup and calculation details](measures/tm_59/README.md) · [Validation record](measures/tm_59/VALIDATION.md) · [License](measures/tm_59/LICENSE.md)
+
+## NECB model measures
+
+The [NECB 1.0.0-rc.2 prerelease](https://github.com/andresgallar/OpenStudio-Measures/releases/tag/v1.0.0-rc.2) includes both NECB packages and their SHA-256 checksums. TM59 is distributed separately in this repository.
+These independent adaptations are intended for public evaluation. They are not an official NRC/NREL release or a verified complete implementation of NECB Part 8.
 
 This prerelease focuses on NECB2020 with OpenStudio Application 1.11.1 / SDK 3.11.0
 on Windows. See the reference measure's [validation report](measures/create_necb_reference/VALIDATION.md)
 for supported workflows, energy comparisons and remaining limitations, including
 the warmup-convergence errors shared by the medium-office prototype/reference.
 
-## Measures
+### Create NECB Reference From OSM
 
 The existing-model measure is in
 [`measures/create_necb_reference`](measures/create_necb_reference/README.md).
@@ -48,7 +62,9 @@ Mapping templates are exported automatically when needed.
 The measure's README lists supported cases and remaining Part 8 limitations.
 Install it from the reference ZIP linked above.
 
-The ready-to-use measure is in
+### Create NECB Prototype Building
+
+The prototype measure is in
 [`measures/create_necb_archetype`](measures/create_necb_archetype/README.md).
 It bundles the public nrcan_nrc standards branch and its supporting files for
 OpenStudio Application 1.11.1 / SDK 3.11.0. No OpenStudio Server or private work
@@ -57,6 +73,8 @@ files are needed.
 Extract the prototype ZIP linked above and copy its entire
 `create_necb_archetype` folder into My Measures. See the measure's README for
 arguments and installation, and its VALIDATION.md for test coverage.
+
+### Packaging the NECB measures
 
 `dependencies.lock.json` records the public source commits and gem checksums.
 Both measures include their pinned runtime source. To package the verified
@@ -75,9 +93,4 @@ metadata. Runtime generation uses only the installed measure's resources and
 the standard OpenStudio installation. Tests and sizing outputs are outside the
 release package.
 
-## TM59 overheating reporting
-
-[TM59 Overheating Metrics v1.0.0](measures/tm_59/README.md) reports TM59:2017
-and TM59:2026 metrics from an annual OpenStudio and EnergyPlus simulation.
-See the measure's [validation record](measures/tm_59/VALIDATION.md) and
-[license](measures/tm_59/LICENSE.md).
+See [RELEASE.md](RELEASE.md) for NECB packaging and validation instructions and [CONTRIBUTING.md](CONTRIBUTING.md) to report issues.

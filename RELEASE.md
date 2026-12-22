@@ -47,6 +47,7 @@ Extract the public source archive into a short path and run from its root:
 
 ```powershell
 $cli = 'C:\openstudioapplication-1.11.1\bin\openstudio.exe'
+New-Item -ItemType Directory -Force test-output | Out-Null
 & $cli scripts/test_release_inputs.rb
 & $cli scripts/test_reviewed_inputs.rb
 & $cli scripts/package_measure.rb create_necb_reference
