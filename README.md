@@ -13,7 +13,7 @@ Choose a **model measure** to create or modify a building before simulation, or 
 
 These measures have been tested on Windows with OpenStudio SDK 3.11.0 and EnergyPlus 25.2.
 
-1. For **NECB**, download the [prototype ZIP](https://github.com/andresgallar/OpenStudio-Measures/releases/download/v1.0.0-rc.2/create_necb_archetype_openstudio_3.11.zip) or [reference ZIP](https://github.com/andresgallar/OpenStudio-Measures/releases/download/v1.0.0-rc.2/create_necb_reference_openstudio_3.11.zip) and extract it. For **TM59**, use **Code → Download ZIP** on the repository homepage or clone the repository, then locate [measures/tm_59](measures/tm_59/).
+1. Download and extract the [TM59 ZIP](https://github.com/andresgallar/OpenStudio-Measures/releases/download/tm59-v1.0.0/tm_59_v1.0.0.zip), NECB [prototype ZIP](https://github.com/andresgallar/OpenStudio-Measures/releases/download/v1.0.0-rc.2/create_necb_archetype_openstudio_3.11.zip) or NECB [reference ZIP](https://github.com/andresgallar/OpenStudio-Measures/releases/download/v1.0.0-rc.2/create_necb_reference_openstudio_3.11.zip).
 2. Copy the entire measure folder into **My Measures** (typically `%USERPROFILE%\OpenStudio\Measures` on Windows). Keep `measure.rb`, `measure.xml` and the complete `resources` folder together.
 3. Restart the OpenStudio Application and add the measure to the appropriate section of your workflow.
 
@@ -30,7 +30,7 @@ Review the per-zone results in `report.html` and the annual data in `report_tm59
 
 ## NECB model measures
 
-The [NECB 1.0.0-rc.2 prerelease](https://github.com/andresgallar/OpenStudio-Measures/releases/tag/v1.0.0-rc.2) includes both NECB packages and their SHA-256 checksums. TM59 is distributed separately in this repository.
+The [NECB 1.0.0-rc.2 prerelease](https://github.com/andresgallar/OpenStudio-Measures/releases/tag/v1.0.0-rc.2) includes both NECB packages and their SHA-256 checksums. TM59 has its [own release](https://github.com/andresgallar/OpenStudio-Measures/releases/tag/tm59-v1.0.0).
 These independent adaptations are intended for public evaluation. They are not an official NRC/NREL release or a verified complete implementation of NECB Part 8.
 
 This prerelease focuses on NECB2020 with OpenStudio Application 1.11.1 / SDK 3.11.0
